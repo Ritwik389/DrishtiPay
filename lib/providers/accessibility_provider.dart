@@ -123,7 +123,9 @@ class AccessibilityManager extends Notifier<bool> {
     }
   }
 
-  String encryptTransaction(String data) {
+  /// SHA-256 fingerprint of the transaction data. This is a hash, not
+  /// encryption; payments in this prototype are simulated.
+  String hashTransaction(String data) {
     final bytes = utf8.encode(data);
     final digest = sha256.convert(bytes);
     return base64.encode(utf8.encode("ENC-$digest"));

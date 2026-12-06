@@ -243,13 +243,13 @@ class _StandardWalletScreenState extends ConsumerState<StandardWalletScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const paytmBlue = Color(0xFF00B9F1);
-    const paytmDarkBlue = Color(0xFF002E6E);
+    const walletBlue = Color(0xFF00B9F1);
+    const walletDarkBlue = Color(0xFF002E6E);
 
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: paytmBlue,
+        backgroundColor: walletBlue,
         title: Text(
           'DrishtiPay Wallet',
           style: GoogleFonts.inter(
@@ -276,7 +276,7 @@ class _StandardWalletScreenState extends ConsumerState<StandardWalletScreen> {
             children: [
               Container(
                 padding: const EdgeInsets.all(20),
-                color: paytmBlue.withValues(alpha: 0.1),
+                color: walletBlue.withValues(alpha: 0.1),
                 child: Column(
                   children: [
                     Row(
@@ -306,7 +306,7 @@ class _StandardWalletScreenState extends ConsumerState<StandardWalletScreen> {
                             children: [
                               Icon(
                                 _isListening ? Icons.mic : Icons.mic_none,
-                                color: paytmDarkBlue,
+                                color: walletDarkBlue,
                                 size: 24,
                               ),
                               const SizedBox(width: 10),
@@ -319,7 +319,7 @@ class _StandardWalletScreenState extends ConsumerState<StandardWalletScreen> {
                                   style: GoogleFonts.inter(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w700,
-                                    color: paytmDarkBlue,
+                                    color: walletDarkBlue,
                                   ),
                                 ),
                               ),
@@ -345,7 +345,7 @@ class _StandardWalletScreenState extends ConsumerState<StandardWalletScreen> {
                                 vertical: 10,
                               ),
                               decoration: BoxDecoration(
-                                color: paytmBlue.withValues(alpha: 0.08),
+                                color: walletBlue.withValues(alpha: 0.08),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Text(
@@ -356,7 +356,7 @@ class _StandardWalletScreenState extends ConsumerState<StandardWalletScreen> {
                                 style: GoogleFonts.inter(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
-                                  color: paytmDarkBlue,
+                                  color: walletDarkBlue,
                                 ),
                               ),
                             ),
@@ -367,7 +367,7 @@ class _StandardWalletScreenState extends ConsumerState<StandardWalletScreen> {
                             child: ElevatedButton.icon(
                               onPressed: _activateDrishtiPay,
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: paytmDarkBlue,
+                                backgroundColor: walletDarkBlue,
                                 foregroundColor: Colors.white,
                                 padding: const EdgeInsets.symmetric(
                                   vertical: 14,
@@ -402,7 +402,7 @@ class _StandardWalletScreenState extends ConsumerState<StandardWalletScreen> {
                     style: GoogleFonts.inter(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: paytmDarkBlue,
+                      color: walletDarkBlue,
                     ),
                   ),
                 ),

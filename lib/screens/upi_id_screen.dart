@@ -214,6 +214,7 @@ class _UpiIdScreenState extends ConsumerState<UpiIdScreen> {
     setState(() => _ttsPlaying = true);
 
     final canonical = ref.read(upiIdProvider);
+    ref.read(merchantNameProvider.notifier).state = canonical;
     final readable =
         mobile != null ? formatMobileForTts(canonical) : formatVpaForTts(canonical);
     await ref.read(accessibilityProvider.notifier).speakAndWait(

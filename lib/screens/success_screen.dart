@@ -6,6 +6,8 @@ import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 import '../providers/accessibility_provider.dart';
+import '../utils/upi_validation.dart';
+import '../utils/upi_voice_parser.dart';
 import '../utils/voice_back.dart';
 import '../widgets/accessible_layout.dart';
 
@@ -34,10 +36,19 @@ class _SuccessScreenState extends ConsumerState<SuccessScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       ref.read(accessibilityProvider.notifier).vibrateLong();
       await ref.read(accessibilityProvider.notifier).speakAndWait(
-          "Payment of $amount rupees to $merchant successful.");
+          "Payment of $amount rupees to ${_spokenRecipient(merchant)} successful.");
       if (!mounted || kIsWeb) return;
       await _initVoiceBack();
     });
+  }
+
+  /// Mobile numbers are read digit by digit and UPI IDs with "at" for "@".
+  String _spokenRecipient(String recipient) {
+    if (UpiValidation.isValidIndianMobile(recipient)) {
+      return formatMobileForTts(recipient);
+    }
+    if (recipient.contains('@')) return formatVpaForTts(recipient);
+    return recipient;
   }
 
   Future<void> _initVoiceBack() async {
@@ -94,7 +105,7 @@ class _SuccessScreenState extends ConsumerState<SuccessScreen> {
     final merchant = ref.watch(merchantNameProvider);
 
     return AccessibleLayout(
-      onActivateSpeak: "Payment of $amount rupees to $merchant successful. Swipe left to return to wallet.",
+      onActivateSpeak: "Payment of $amount rupees to ${_spokenRecipient(merchant)} successful. Swipe left to return to wallet.",
       onSwipeLeft: () {
         ref.read(accessibilityProvider.notifier).deactivateDrishtiPay();
         Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);

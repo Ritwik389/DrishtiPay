@@ -168,7 +168,6 @@ class _PinCanvasScreenState extends ConsumerState<PinCanvasScreen> {
     await ref.read(accessibilityProvider.notifier).vibrateShort();
 
     if (_digitCount >= 4) {
-      debugPrint("FULL PIN ENTERED: ${_enteredDigits.join()}");
       _finishPin();
     } else {
       await ref
@@ -201,11 +200,11 @@ class _PinCanvasScreenState extends ConsumerState<PinCanvasScreen> {
 
     if (authenticated) {
       final amount = ref.read(amountProvider);
-      final encrypted = ref.read(accessibilityProvider.notifier).encryptTransaction(amount);
-      debugPrint("Transaction Encrypted: $encrypted");
+      final txHash = ref.read(accessibilityProvider.notifier).hashTransaction(amount);
+      debugPrint("Simulated transaction fingerprint: $txHash");
 
       await ref.read(accessibilityProvider.notifier).speakAndWait(
-            "PIN and Biometrics accepted. Processing encrypted payment.",
+            "PIN and Biometrics accepted. Processing payment.",
           );
       if (mounted) {
         Navigator.pushReplacementNamed(context, '/success');

@@ -15,8 +15,8 @@ DrishtiPay is an accessibility-first mobile app that enables visually impaired u
 ## Solution
 A voice-first accessibility layer that combines:
 - Voice guidance (STT + TTS)  
-- AI-powered QR scanning  
-- Haptic feedback for alignment  
+- On-device QR scanning (Google ML Kit)  
+- Haptic feedback while scanning and on detection  
 - Secure PIN via handwriting and biometrics  
 
 ---
@@ -48,7 +48,7 @@ flutter run
 1. Launch the app  
 2. Follow voice instructions  
 3. Point camera towards QR code  
-4. Adjust using haptic feedback  
+4. Move the phone; a short vibration repeats until the QR is found  
 5. Listen to payment details  
 6. Confirm via voice  
 7. Enter PIN (handwriting or biometrics)  
@@ -58,8 +58,7 @@ flutter run
 
 ## Tech Stack
 - Flutter + Riverpod (Frontend)  
-- Google ML Kit (QR + Ink Recognition)  
-- TensorFlow Lite (QR guidance)  
+- Google ML Kit (QR scanning via mobile_scanner, Digital Ink for handwritten PIN)  
 - STT + TTS (Voice interaction)  
 - Haptics + Biometrics (Device APIs)  
 
@@ -72,8 +71,16 @@ flutter run
 
 ---
 
+## Prototype Status
+- Payments are simulated: no real UPI transaction is made  
+- The home screen is a mock host wallet showing where DrishtiPay would plug in  
+
+---
+
 ## Future Scope
 - Multilingual support (Bhashini)  
+- Directional QR guidance ("move left", "move closer")  
+- Full TalkBack / VoiceOver support  
 - Offline voice recognition  
 - Hardware-triggered activation  
 
